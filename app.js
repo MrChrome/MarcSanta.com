@@ -91,6 +91,21 @@ var anchors = [];
 })();
 
 // Career lane
+// A photo that flies out beside the card on hover (desktop only, see styles.css)
+function addFlyout(host, d) {
+  if (!d.flyout) return;
+  var fig = el('figure', 'flyout');
+  fig.setAttribute('aria-hidden', 'true');
+  var img = el('img');
+  img.src = d.flyout.src;
+  img.alt = '';
+  img.loading = 'lazy';
+  fig.appendChild(img);
+  if (d.flyout.caption) fig.appendChild(el('figcaption', null, d.flyout.caption));
+  host.classList.add('has-flyout');
+  host.appendChild(fig);
+}
+
 function sideCard(d, host) {
   var r = parseRange(d);
   var box = el('div', 'era-side era-side--' + d.type + ' side-track');
@@ -110,6 +125,7 @@ function sideCard(d, host) {
   box.appendChild(el('h4', 'era-side-name' + (d.logo ? ' sr-only' : ''), d.name));
   if (d.role) box.appendChild(el('p', 'era-role', d.role));
   box.appendChild(bulletList(d.bullets));
+  addFlyout(box, d);
   return box;
 }
 
@@ -171,6 +187,7 @@ function sideCard(d, host) {
       card.appendChild(sideCard(s, d));
     });
 
+    addFlyout(card, d);
     era.appendChild(card);
     career.appendChild(era);
   });
@@ -465,7 +482,7 @@ function exportJSON() {
   var data = timelineData.filter(function(d) { return d.resume !== false; }).map(function(d) {
     var out = {};
     Object.keys(d).forEach(function(k) {
-      if (k !== 'grow' && k !== 'pdfYears' && k !== 'resume') out[k] = d[k];
+      if (k !== 'grow' && k !== 'pdfYears' && k !== 'resume' && k !== 'flyout') out[k] = d[k];
     });
     return out;
   });

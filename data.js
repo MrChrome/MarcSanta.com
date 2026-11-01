@@ -1,6 +1,7 @@
 var timelineData = [
   {
     name: 'Clio High School',
+    flyout: { src: 'images/flyouts/clio.jpg', caption: 'DJing a school dance' },
     years: '2000 - 2004',
     type: 'education',
     resume: false,
@@ -12,6 +13,7 @@ var timelineData = [
   },
   {
     name: 'Kettering University',
+    flyout: { src: 'images/flyouts/wkuf.jpg', caption: 'In the WKUF studio' },
     logo: 'images/kettering.png',
     years: '2004 - 2008',
     role: 'BS - Computer Science',
@@ -39,6 +41,7 @@ var timelineData = [
     logo: 'images/frankenmuth.svg',
     years: '2008 - 2010',
     role: 'Network Analyst',
+    flyout: { src: 'images/flyouts/frankenmuth.jpg', caption: 'Building out the data center' },
     type: 'experience',
     grow: 2,
     bullets: [
@@ -48,6 +51,7 @@ var timelineData = [
   },
   {
     name: 'Michigan State University',
+    flyout: { src: 'images/flyouts/msu.jpg', caption: 'Presenting research at MSU' },
     logo: 'images/msu.svg',
     years: '2010 - 2012',
     role: 'MS - Computer Science',
@@ -63,6 +67,7 @@ var timelineData = [
   },
   {
     name: 'Urban Science',
+    flyout: { src: 'images/flyouts/urbanscience.jpg', caption: 'At the office' },
     logo: 'images/urbanscience.svg',
     years: '2012 - Today',
     pdfYears: '2012 - Present',

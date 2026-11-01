@@ -1069,6 +1069,79 @@ h1 em {
 
 /* Small screens */
 
+/* Hover flyout photos, desktop only: the photo swings out to the right of
+   the card, over the family lane. */
+
+.flyout {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 1100px) {
+  .era-side.has-flyout {
+    position: relative;
+  }
+
+  .flyout {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: calc(100% + 28px);
+    width: 280px;
+    margin: 0;
+    padding: 10px 10px 0;
+    background: var(--ink);
+    border-radius: 6px;
+    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateX(-24px) rotate(-1deg) scale(0.92);
+    transform-origin: 0 20%;
+    transition: opacity 0.3s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    z-index: 20;
+  }
+
+  .flyout img {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: cover;
+    border-radius: 2px;
+  }
+
+  .flyout figcaption {
+    padding: 0.55rem 0.15rem 0.65rem;
+    font-family: var(--serif);
+    font-style: italic;
+    font-size: 1.05rem;
+    line-height: 1.2;
+    color: var(--bg);
+  }
+
+  /* The card is sticky (its own stacking context), so lift it above the
+     family lane while its photo is out */
+  .era-card.has-flyout:hover,
+  .era-card:has(.era-side.has-flyout:hover) {
+    z-index: 10;
+  }
+
+  .era-card.has-flyout:hover > .flyout,
+  .era-side.has-flyout:hover > .flyout {
+    opacity: 1;
+    transform: rotate(2deg);
+  }
+
+  /* Hovering a side trip that has its own photo shows that one instead */
+  .era-card.has-flyout:has(.era-side.has-flyout:hover) > .flyout {
+    opacity: 0;
+    transform: translateX(-24px) rotate(-1deg) scale(0.92);
+  }
+
+  /* Side trips sit inside the card; push their photo past the card's edge */
+  .era-side > .flyout {
+    left: calc(100% + 1.75rem + 1px + 28px);
+  }
+}
+
 @media (max-width: 768px) {
   :root {
     --gutter: 16px;
