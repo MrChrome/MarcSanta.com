@@ -65,29 +65,29 @@ timelineData.forEach(function(d) {
 var family = timelineData.filter(function(d) { return d.type === 'personal'; });
 var anchors = [];
 
-// Hero: current role and a few numbers, all derived from the data
+// "2000 - 2004" as "2000–2004", "2012 - Present" as "2012–today"
+function span(years) {
+  return years.replace(/\s*-\s*/, '–').replace(/today|present/i, 'today');
+}
+
+// 2 -> "two kids", 1 -> "one kid"
+function howMany(n, noun) {
+  var words = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
+  return (words[n] || n) + ' ' + noun + (n === 1 ? '' : 's');
+}
+
+// Intro: current role and a few numbers, all derived from the data
 (function buildHero() {
   var work = eras.filter(function(d) { return d.type === 'experience'; });
   var current = work[work.length - 1];
-  var currentRole = current.pdfSections ? current.pdfSections[0].role : current.role.split('\n').pop();
-  document.getElementById('lede').textContent = currentRole + '. ' +
-    'Builds software, and the teams that build it.';
-
+  var role = current.pdfSections ? current.pdfSections[0].role : current.role.split('\n').pop();
+  var inTech = Math.floor(NOW - parseRange(work[0]).start);
+  var here = Math.floor(NOW - parseRange(current).start);
   var degrees = eras.filter(function(d) { return d.type === 'education' && d.role; }).length;
-  var stats = [
-    [Math.floor(NOW - parseRange(work[0]).start), 'years working in tech'],
-    [Math.floor(NOW - parseRange(current).start), 'years at ' + current.name],
-    [degrees, 'computer science degrees'],
-    [family.length, 'kids']
-  ];
-  var dl = document.getElementById('stats');
-  stats.forEach(function(s) {
-    var wrap = el('div', 'stat');
-    wrap.appendChild(el('dt', 'stat-label', s[1]));
-    wrap.appendChild(el('dd', 'stat-num', s[0]));
-    dl.appendChild(wrap);
-  });
-  document.getElementById('scrollCueText').textContent = 'Start in ' + Math.floor(parseRange(eras[0]).start);
+  document.getElementById('lede').textContent =
+    "I'm " + (/^[aeiou]/i.test(role) ? 'an ' : 'a ') + role + ' in the Detroit area. ' +
+    "I've been working in tech for " + inTech + ' years, ' + here + ' of them at ' + current.name +
+    ', and I have ' + howMany(degrees, 'computer science degree') + ' and ' + howMany(family.length, 'kid') + '.';
 })();
 
 // Career lane
@@ -113,7 +113,7 @@ function sideCard(d, host) {
   box.dataset.end = r.end;
   var meta = el('div', 'era-meta');
   meta.appendChild(el('span', 'era-kind', d.type === 'education' ? 'School' : 'Work'));
-  meta.appendChild(el('span', 'era-years', d.years.replace(' - ', ' — ')));
+  meta.appendChild(el('span', 'era-years', span(d.years)));
   meta.appendChild(el('span', 'era-dur', 'While at ' + host.name.split(' ')[0]));
   box.appendChild(meta);
   if (d.logo) {
@@ -141,9 +141,9 @@ function sideCard(d, host) {
     var card = el('div', 'era-card');
     var meta = el('div', 'era-meta');
     meta.appendChild(el('span', 'era-kind', d.type === 'education' ? 'School' : 'Work'));
-    meta.appendChild(el('span', 'era-years', d.years.replace(' - ', ' — ')));
-    var span = Math.floor(r.end - r.start + 0.01);
-    meta.appendChild(el('span', 'era-dur', span + (span === 1 ? ' yr' : ' yrs')));
+    meta.appendChild(el('span', 'era-years', span(d.years)));
+    var length = Math.floor(r.end - r.start + 0.01);
+    meta.appendChild(el('span', 'era-dur', length + (length === 1 ? ' year' : ' years')));
     card.appendChild(meta);
 
     if (d.logo) {
@@ -164,7 +164,7 @@ function sideCard(d, host) {
         var head = el('button', 'step-head');
         head.type = 'button';
         head.appendChild(el('span', 'step-role', s.role));
-        head.appendChild(el('span', 'step-years', s.years.replace('Present', 'Today').replace(' - ', ' — ')));
+        head.appendChild(el('span', 'step-years', span(s.years)));
         head.addEventListener('click', function() { openStep(li); });
         li.appendChild(head);
         var body = el('div', 'step-body');
@@ -195,7 +195,7 @@ function sideCard(d, host) {
   var end = el('div', 'era-end');
   var now = new Date();
   end.appendChild(el('span', 'era-end-dot'));
-  end.appendChild(el('span', null, 'Today · ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear()));
+  end.appendChild(el('span', null, 'Today, ' + MONTHS[now.getMonth()] + ' ' + now.getFullYear()));
   career.appendChild(end);
 })();
 
@@ -312,17 +312,11 @@ function onTimelineScroll() {
   var vh = window.innerHeight;
   var probe = vh * 0.45 - rect.top;
   var total = anchors[anchors.length - 1][1];
-  var active = rect.top < vh * 0.55 && rect.bottom > vh * 0.35;
-
-  document.body.classList.toggle('past-hero', window.scrollY > vh * 0.6);
   document.getElementById('rulerFill').style.height = Math.max(0, Math.min(total, probe)) + 'px';
 
-  var counter = document.getElementById('yearCounter');
-  counter.classList.toggle('visible', active);
   var year = Math.floor(yearAt(Math.max(0, Math.min(total, probe))));
   if (year === lastYear) return;
   lastYear = year;
-  counter.textContent = year;
 
   document.querySelectorAll('.tick').forEach(function(t) {
     t.classList.toggle('is-active', +t.dataset.year === year);
@@ -354,18 +348,6 @@ function onTimelineScroll() {
   window.addEventListener('load', layoutTimeline);
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(layoutTimeline);
   layoutTimeline();
-
-  var cards = document.querySelectorAll('.era-card, .branch-label');
-  if (!('IntersectionObserver' in window)) {
-    cards.forEach(function(c) { c.classList.add('in'); });
-    return;
-  }
-  var io = new IntersectionObserver(function(entries) {
-    entries.forEach(function(e) {
-      if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); }
-    });
-  }, { rootMargin: '0px 0px -10% 0px' });
-  cards.forEach(function(c) { io.observe(c); });
 })();
 
 
@@ -383,15 +365,14 @@ function onTimelineScroll() {
       var title = a.querySelector('.t');
       if (!title) return;
       var desc = a.querySelector('.d');
-      var link = el('a', 'elsewhere-item');
+      var link = el('a');
       link.href = new URL(a.getAttribute('href'), base).href;
       if (link.host !== location.host) {
         link.target = '_blank';
         link.rel = 'noopener';
       }
-      link.appendChild(el('span', 'elsewhere-title', title.textContent));
-      if (desc) link.appendChild(el('span', 'elsewhere-desc', desc.textContent));
-      link.appendChild(el('span', 'elsewhere-arrow', link.target ? '\u2197' : '\u2192'));
+      link.appendChild(el('span', 't', title.textContent));
+      if (desc) link.appendChild(el('span', 'd', desc.textContent));
       var li = el('li');
       li.appendChild(link);
       list.appendChild(li);

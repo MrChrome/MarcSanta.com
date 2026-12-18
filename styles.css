@@ -1,23 +1,23 @@
-/* Tokens */
+/* Tokens
+   The three lane colours come from Michigan road signs, the same ones the
+   Michigan Interstates page uses: guide-sign green, shield blue, shield red. */
 :root {
-  --bg: #0c1820;
-  --surface: #13232d;
-  --ink: #e6f0f2;
-  --ink-2: #a9bec5;
-  --muted: #6d8792;
-  --line: #213642;
-  --work: #2dd4bf;
-  --school: #f5b83d;
-  --life: #ff8a78;
-  --counter: rgba(230, 240, 242, 0.045);
-  --shadow: 0 0 0 1px rgba(255, 255, 255, 0.02), 0 24px 48px -28px rgba(0, 0, 0, 0.9);
-  --logo-filter: brightness(0) invert(1);
-  --serif: "Instrument Serif", Georgia, "Times New Roman", serif;
-  --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  --bg: #ffffff;
+  --tint: #f4f2ee;
+  --ink: #1d1c1a;
+  --ink-2: #47443f;
+  --muted: #6e6a64;
+  --line: #e2dfd9;
+  --school: #13704d;
+  --work: #2546a4;
+  --life: #c2352c;
+  --logo-filter: brightness(0);
+  --serif: Charter, "Bitstream Charter", "Sitka Text", Cambria, Georgia, serif;
+  --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
   --gutter: 32px;
-  --topbar: 64px;
-  color-scheme: dark;
+  --stick: 24px;
+  color-scheme: light;
 }
 
 * {
@@ -32,17 +32,46 @@ html {
 
 body {
   -webkit-text-size-adjust: 100%;
-  font-family: var(--sans);
-  font-size: 16px;
+  font-family: var(--serif);
+  font-size: 17px;
   line-height: 1.55;
   background: var(--bg);
   color: var(--ink);
   overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
 }
 
-em {
-  font-style: italic;
+a {
+  color: var(--work);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+h1 {
+  font-size: clamp(2.75rem, 7vw, 5.25rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+p,
+li,
+dd {
+  text-wrap: pretty;
+}
+
+.nw {
+  white-space: nowrap;
 }
 
 .sr-only {
@@ -57,56 +86,42 @@ em {
 /* Top bar */
 
 .topbar {
-  position: fixed;
-  inset: 0 0 auto 0;
-  height: var(--topbar);
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 0 var(--gutter);
-  z-index: 1000;
-  background: color-mix(in srgb, var(--bg) 82%, transparent);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid transparent;
-  transition: border-color 0.3s;
-}
-
-.past-hero .topbar {
-  border-bottom-color: var(--line);
+  align-items: baseline;
+  gap: 1.5rem;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 22px var(--gutter) 0;
+  font-family: var(--sans);
+  font-size: 0.9375rem;
 }
 
 .topbar-name {
   font-family: var(--serif);
-  font-size: 1.5rem;
+  font-weight: 700;
+  font-size: 1.125rem;
   color: var(--ink);
   text-decoration: none;
-  opacity: 0;
-  transform: translateY(4px);
-  transition: opacity 0.3s, transform 0.3s;
-}
-
-.past-hero .topbar-name {
-  opacity: 1;
-  transform: none;
 }
 
 .topbar-nav {
   display: flex;
-  align-items: center;
-  gap: 1.25rem;
+  align-items: baseline;
+  gap: 1.5rem;
+  margin-left: auto;
 }
 
-.nav-link {
-  color: var(--muted);
+.nav-link,
+.pdf-btn {
+  color: var(--ink-2);
   text-decoration: none;
-  font-size: 0.875rem;
-  display: flex;
-  transition: color 0.2s;
 }
 
-.nav-link:hover {
+.nav-link:hover,
+.pdf-btn:hover {
   color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
 }
 
 .resume-dropdown {
@@ -114,23 +129,14 @@ em {
 }
 
 .pdf-btn {
-  background: var(--ink);
-  border: none;
-  color: var(--bg);
-  font-family: var(--sans);
-  font-weight: 500;
-  font-size: 0.875rem;
-  padding: 0.5rem 1rem;
-  border-radius: 999px;
-  cursor: pointer;
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
-  transition: background 0.2s;
-}
-
-.pdf-btn:hover {
-  background: var(--work);
+  gap: 0.35rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
 }
 
 .dropdown-chevron {
@@ -144,14 +150,14 @@ em {
 .resume-dropdown-menu {
   display: none;
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + 10px);
   right: 0;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 6px;
+  z-index: 30;
   min-width: 190px;
-  box-shadow: var(--shadow);
+  padding: 6px 0;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
 }
 
 .resume-dropdown.open .resume-dropdown-menu {
@@ -161,150 +167,51 @@ em {
 .resume-dropdown-menu button {
   display: block;
   width: 100%;
+  padding: 0.45rem 1rem;
   background: none;
-  border: none;
-  border-radius: 8px;
+  border: 0;
+  font: inherit;
   color: var(--ink);
-  font-family: var(--sans);
-  font-size: 0.875rem;
-  padding: 0.5rem 0.75rem;
-  cursor: pointer;
   text-align: left;
   white-space: nowrap;
+  cursor: pointer;
 }
 
 .resume-dropdown-menu button:hover {
-  background: var(--bg);
+  background: var(--tint);
 }
 
-/* Hero */
+/* Intro */
 
 .hero {
   max-width: 1180px;
   margin: 0 auto;
-  min-height: 100vh;
-  min-height: 100svh;
-  padding: calc(var(--topbar) + 48px) var(--gutter) 48px;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  padding: 4.5rem var(--gutter) 4rem;
 }
 
-.eyebrow {
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.eyebrow-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--work);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--work) 22%, transparent);
-}
-
-h1 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(4.5rem, 16vw, 13.5rem);
-  line-height: 0.85;
-  letter-spacing: -0.035em;
-  margin: 1.25rem 0 2rem -0.04em;
-  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-h1 em {
-  color: var(--work);
+.lede,
+.hero-note {
+  max-width: 38rem;
 }
 
 .lede {
-  font-size: clamp(1.15rem, 2.2vw, 1.5rem);
-  line-height: 1.4;
+  margin-top: 1.5rem;
+  font-size: clamp(1.1875rem, 1.9vw, 1.375rem);
+  line-height: 1.5;
+}
+
+.hero-note {
+  margin-top: 1rem;
   color: var(--ink-2);
-  max-width: 34ch;
-  animation: rise 1s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  margin-top: 3.5rem;
-  border-top: 1px solid var(--line);
-  animation: rise 1s 0.2s cubic-bezier(0.22, 1, 0.36, 1) both;
-}
-
-.stat {
-  display: flex;
-  flex-direction: column-reverse;
-  justify-content: flex-end;
-  padding: 1.25rem 1.5rem 0 0;
-}
-
-.stat + .stat {
-  padding-left: 1.5rem;
-  border-left: 1px solid var(--line);
-}
-
-.stat-num {
-  font-family: var(--serif);
-  font-size: clamp(2.75rem, 5vw, 4rem);
-  line-height: 1;
-}
-
-.stat-label {
-  font-size: 0.8125rem;
-  color: var(--muted);
-  margin-top: 0.4rem;
-}
-
-.scroll-cue {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.6rem;
-  align-self: flex-start;
-  margin-top: 3rem;
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  color: var(--ink);
-  text-decoration: none;
-  padding: 0.6rem 1rem;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  transition: border-color 0.2s;
-}
-
-.scroll-cue:hover {
-  border-color: var(--ink);
-}
-
-.scroll-cue svg {
-  animation: nudge 1.8s ease-in-out infinite;
-}
-
-@keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes nudge {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(3px); }
 }
 
 /* Timeline */
 
 .chrono {
   position: relative;
-  z-index: 1;
   max-width: 1180px;
   margin: 0 auto;
-  padding: 4rem var(--gutter) 0;
+  padding: 0 var(--gutter);
 }
 
 .lane-heads,
@@ -314,14 +221,12 @@ h1 em {
 }
 
 .lane-heads {
-  font-family: var(--mono);
-  font-size: 0.6875rem;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-  padding-bottom: 1.25rem;
-  margin-bottom: 2.5rem;
-  border-bottom: 1px solid var(--line);
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  padding-bottom: 0.6rem;
+  margin-bottom: 2.25rem;
+  border-bottom: 1px solid var(--ink);
 }
 
 .lane-heads span:nth-child(3) {
@@ -362,10 +267,10 @@ h1 em {
   height: 0;
   display: flex;
   align-items: center;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
-  transition: color 0.2s;
 }
 
 .tick::after {
@@ -385,20 +290,17 @@ h1 em {
   background: var(--ink);
 }
 
-.tick.is-active {
-  color: var(--ink);
-  font-weight: 600;
-}
-
+.tick.is-active,
 .tick.is-active .tick-label {
   color: var(--ink);
+  font-weight: 700;
 }
 
 .tick.is-active::after {
   right: 12px;
   width: 13px;
   height: 2px;
-  background: var(--work);
+  background: var(--ink);
 }
 
 /* Eras */
@@ -417,10 +319,9 @@ h1 em {
   left: 0;
   top: 0;
   bottom: 0;
-  width: 6px;
-  border-radius: 3px;
+  width: 8px;
   background: var(--work);
-  opacity: 0.35;
+  opacity: 0.25;
   transition: opacity 0.4s;
 }
 
@@ -432,40 +333,22 @@ h1 em {
   opacity: 1;
 }
 
-.era::before {
-  content: "";
-  position: absolute;
-  left: -5px;
-  top: -2px;
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--bg);
-  border: 3px solid var(--work);
-  z-index: 1;
-}
-
-.era--education::before {
-  border-color: var(--school);
-}
-
+/* Promotions, drawn across the bar */
 .era-notch {
   position: absolute;
-  left: -4px;
+  left: -3px;
   width: 14px;
-  height: 3px;
-  border-radius: 2px;
+  height: 2px;
   background: var(--ink);
 }
 
 /* A side trip forks off the spine, runs alongside, and rejoins it */
 .era-branch {
   position: absolute;
-  left: 18px;
-  width: 4px;
-  border-radius: 2px;
+  left: 20px;
+  width: 3px;
   background: var(--work);
-  opacity: 0.35;
+  opacity: 0.25;
   transition: opacity 0.4s;
 }
 
@@ -474,20 +357,20 @@ h1 em {
   content: "";
   position: absolute;
   right: 0;
-  width: 16px;
+  width: 15px;
   height: 12px;
-  border-right: 4px solid var(--work);
+  border-right: 3px solid var(--work);
 }
 
 .era-branch::before {
   bottom: 100%;
-  border-top: 4px solid var(--work);
+  border-top: 3px solid var(--work);
   border-top-right-radius: 12px;
 }
 
 .era-branch::after {
   top: 100%;
-  border-bottom: 4px solid var(--work);
+  border-bottom: 3px solid var(--work);
   border-bottom-right-radius: 12px;
 }
 
@@ -495,100 +378,40 @@ h1 em {
   opacity: 1;
 }
 
-.era-side {
-  margin-top: 1.4rem;
-  padding: 1.1rem 1.25rem 1.2rem;
-  border-radius: 12px;
-  background: color-mix(in srgb, var(--work) 6%, transparent);
-  border: 1px solid color-mix(in srgb, var(--work) 22%, var(--line));
-  transition: border-color 0.4s;
-}
-
-.era-side.is-current {
-  border-color: color-mix(in srgb, var(--work) 60%, var(--line));
-}
-
-.era-side .era-meta {
-  margin-bottom: 0.8rem;
-}
-
-.era .era-side--experience .era-kind {
-  color: var(--work);
-}
-
-.era-side .era-logo {
-  height: 26px;
-  margin-bottom: 0.6rem;
-}
-
-.era-side-name {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 1.6rem;
-  line-height: 1.1;
-  margin-bottom: 0.4rem;
-}
-
-.era-side .era-role {
-  margin-bottom: 0.5rem;
-}
-
 .era-card {
   position: sticky;
-  top: calc(var(--topbar) + 28px);
+  top: var(--stick);
   max-width: 600px;
   margin-bottom: 28px;
-  padding: 1.5rem 1.75rem 1.6rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
-  box-shadow: var(--shadow);
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1), transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.4s;
-}
-
-.era-card.in {
-  opacity: 1;
-  transform: none;
-}
-
-.era.is-current .era-card {
-  border-color: color-mix(in srgb, var(--work) 55%, var(--line));
-}
-
-.era--education.is-current .era-card {
-  border-color: color-mix(in srgb, var(--school) 55%, var(--line));
 }
 
 .era-meta {
   display: flex;
-  align-items: center;
+  align-items: baseline;
   flex-wrap: wrap;
-  gap: 0.5rem 0.9rem;
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  gap: 0.25rem 0.75rem;
+  margin-bottom: 0.6rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
-  margin-bottom: 1.1rem;
 }
 
 .era-kind {
-  color: var(--work);
   font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  color: var(--work);
 }
 
 .era--education .era-kind {
   color: var(--school);
 }
 
-.era-years {
-  color: var(--ink);
+.era .era-side--experience .era-kind {
+  color: var(--work);
 }
 
-.era-dur::before {
-  content: "· ";
+.era-years {
+  color: var(--ink);
 }
 
 .era-logo {
@@ -597,7 +420,7 @@ h1 em {
   width: auto;
   max-width: 100%;
   filter: var(--logo-filter);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.75rem;
 }
 
 .era-logo.timeline-logo-lg {
@@ -605,23 +428,61 @@ h1 em {
 }
 
 .era-name {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: 2.25rem;
-  line-height: 1.05;
-  margin-bottom: 0.5rem;
+  font-size: 1.75rem;
+  margin-bottom: 0.4rem;
 }
 
 .era-role {
-  font-weight: 500;
+  font-style: italic;
   color: var(--ink-2);
-  margin-bottom: 0.9rem;
+  margin-bottom: 0.5rem;
 }
+
+.era-bullets {
+  list-style: disc;
+  padding-left: 1.15em;
+  color: var(--ink-2);
+}
+
+.era-bullets li {
+  margin-top: 0.3rem;
+}
+
+.era-bullets li::marker {
+  color: var(--muted);
+}
+
+.era-bullets li.sub {
+  margin-left: 1.15em;
+  margin-top: 0.15rem;
+  list-style-type: circle;
+  font-size: 0.9375rem;
+}
+
+/* Side trip, inside its host's entry */
+
+.era-side {
+  margin-top: 1.5rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.era-side .era-logo {
+  height: 26px;
+  margin-bottom: 0.6rem;
+}
+
+.era-side-name {
+  font-size: 1.375rem;
+  margin-bottom: 0.4rem;
+}
+
+/* Promotions within one employer, oldest first */
 
 .era-steps {
   list-style: none;
-  margin: 0.25rem 0 1.1rem;
-  border-left: 1px solid var(--line);
+  margin: 0.25rem 0 1rem;
+  border-top: 1px solid var(--line);
 }
 
 .era-steps:last-child {
@@ -629,35 +490,8 @@ h1 em {
 }
 
 .era-steps > li {
-  position: relative;
-  color: var(--muted);
-  font-size: 0.9375rem;
-  transition: color 0.3s;
-}
-
-.era-steps > li::before {
-  content: "";
-  position: absolute;
-  left: -4px;
-  top: 0.95rem;
-  width: 7px;
-  height: 7px;
-  margin-top: -3.5px;
-  border-radius: 50%;
-  background: var(--line);
-  transition: background 0.3s;
-}
-
-.era-steps > li.is-now .step-role {
-  font-weight: 600;
-}
-
-.era-steps > li.is-open {
-  color: var(--ink);
-}
-
-.era-steps > li.is-open::before {
-  background: var(--work);
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-2);
 }
 
 .step-head {
@@ -666,7 +500,7 @@ h1 em {
   align-items: baseline;
   gap: 1rem;
   width: 100%;
-  padding: 0.35rem 0 0.35rem 1rem;
+  padding: 0.55rem 0;
   background: none;
   border: none;
   color: inherit;
@@ -677,19 +511,34 @@ h1 em {
 
 .step-head:hover .step-role {
   color: var(--ink);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+}
+
+.era-steps > li.is-open .step-role {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.step-years {
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--muted);
+  white-space: nowrap;
 }
 
 /* Bullets for a role slide open when it is the open step */
 .step-body {
   display: grid;
   grid-template-rows: 0fr;
-  transition: grid-template-rows 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: grid-template-rows 0.45s ease;
 }
 
 .step-body > .era-bullets {
   min-height: 0;
   overflow: hidden;
-  padding-left: 1rem;
   opacity: 0;
   transition: opacity 0.3s;
 }
@@ -700,50 +549,7 @@ h1 em {
 
 .era-steps > li.is-open .step-body > .era-bullets {
   opacity: 1;
-  padding-bottom: 0.6rem;
-}
-
-.step-years {
-  font-family: var(--mono);
-  font-size: 0.75rem;
-  font-weight: 400;
-  white-space: nowrap;
-}
-
-.era-bullets {
-  list-style: none;
-  color: var(--ink-2);
-  font-size: 0.9375rem;
-}
-
-.era-bullets li {
-  position: relative;
-  padding-left: 1.1rem;
-  margin-top: 0.4rem;
-}
-
-.era-bullets li::before {
-  content: "";
-  position: absolute;
-  left: 0;
-  top: 0.62em;
-  width: 6px;
-  height: 1.5px;
-  background: var(--muted);
-}
-
-.era-bullets li.sub {
-  margin-left: 1.1rem;
-  font-size: 0.875rem;
-  color: var(--muted);
-  margin-top: 0.2rem;
-}
-
-.era-bullets li.sub::before {
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  top: 0.55em;
+  padding-bottom: 0.75rem;
 }
 
 .era-end {
@@ -752,23 +558,15 @@ h1 em {
   align-items: center;
   gap: 0.75rem;
   margin-top: 6px;
-  font-family: var(--mono);
+  font-family: var(--sans);
   font-size: 0.8125rem;
-  color: var(--ink);
+  font-weight: 600;
 }
 
 .era-end-dot {
-  width: 16px;
-  height: 16px;
-  margin-left: -5px;
-  border-radius: 50%;
-  background: var(--work);
-  animation: pulse 2s ease-out infinite;
-}
-
-@keyframes pulse {
-  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--work) 50%, transparent); }
-  100% { box-shadow: 0 0 0 14px transparent; }
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
 }
 
 /* Family branches */
@@ -777,17 +575,16 @@ h1 em {
   position: absolute;
   left: calc(28px + var(--i) * 30px);
   width: 3px;
-  border-radius: 2px;
-  background: linear-gradient(180deg, var(--life), color-mix(in srgb, var(--life) 25%, transparent));
+  background: var(--life);
 }
 
 .branch::before {
   content: "";
   position: absolute;
-  left: -7px;
-  top: -8px;
-  width: 17px;
-  height: 17px;
+  left: -6px;
+  top: -7px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
   background: var(--bg);
   border: 3px solid var(--life);
@@ -802,20 +599,20 @@ h1 em {
   margin: -28px 0 0 -28px;
   border-radius: 50%;
   object-fit: cover;
-  border: 3px solid var(--life);
+  border: 2px solid var(--life);
   box-shadow: 0 0 0 4px var(--bg);
   z-index: 1;
   cursor: zoom-in;
   outline: none;
   transform-origin: 0 50%;
-  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s;
+  transition: transform 0.35s ease, box-shadow 0.35s;
 }
 
 /* Hovering the photo or name blows the photo up over the label */
 .branch.has-photo:hover .branch-photo,
 .branch-photo:focus {
   transform: scale(3);
-  box-shadow: 0 0 0 2px var(--bg), 0 20px 40px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 0 0 2px var(--bg), 0 14px 30px -10px rgba(0, 0, 0, 0.45);
   z-index: 5;
 }
 
@@ -839,111 +636,89 @@ h1 em {
   display: flex;
   flex-direction: column;
   white-space: nowrap;
-  opacity: 0;
-  transform: translateX(-8px);
-  transition: opacity 0.6s, transform 0.6s;
-}
-
-.branch-label.in {
-  opacity: 1;
-  transform: none;
+  transition: opacity 0.2s;
 }
 
 .branch-name {
-  font-family: var(--serif);
-  font-size: 1.75rem;
-  line-height: 1;
+  font-weight: 700;
+  font-size: 1.375rem;
+  line-height: 1.1;
 }
 
 .branch-date {
-  font-family: var(--mono);
-  font-size: 0.75rem;
+  font-family: var(--sans);
+  font-size: 0.8125rem;
+  font-weight: 600;
   color: var(--life);
-  margin-top: 0.35rem;
+  margin-top: 0.3rem;
 }
 
 .branch-age {
+  font-family: var(--sans);
   font-size: 0.8125rem;
   color: var(--muted);
 }
 
-/* Giant year that follows the scroll */
+/* After the timeline */
 
-.year-counter {
-  position: fixed;
-  right: var(--gutter);
-  bottom: -0.12em;
-  z-index: 0;
-  font-family: var(--serif);
-  font-size: clamp(7rem, 22vw, 20rem);
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--counter);
-  pointer-events: none;
-  opacity: 0;
-  transition: opacity 0.4s;
-  font-variant-numeric: tabular-nums;
-}
-
-.year-counter.visible {
-  opacity: 1;
-}
-
-/* Today */
-
-.today {
-  position: relative;
-  z-index: 1;
+.resume,
+.elsewhere {
   max-width: 1180px;
   margin: 0 auto;
-  padding: 10rem var(--gutter) 3rem;
+  padding: 6rem var(--gutter) 0;
 }
 
-.today h2 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(3rem, 9vw, 7.5rem);
-  line-height: 0.95;
-  letter-spacing: -0.03em;
-  margin: 1.25rem 0 1.25rem;
+.resume h2,
+.elsewhere h2 {
+  font-size: clamp(1.75rem, 3.5vw, 2.25rem);
 }
 
-.today h2 em {
-  color: var(--work);
-}
-
-.today-sub {
-  color: var(--ink-2);
+.resume p,
+.elsewhere > p {
+  max-width: 40rem;
+  margin-top: 0.6rem;
   font-size: 1.125rem;
+  color: var(--ink-2);
 }
 
-.downloads {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem;
-  margin-top: 2rem;
+/* Buttons that read as links, for the resume formats */
+.fmt {
+  padding: 0;
+  background: none;
+  border: 0;
+  font: inherit;
+  color: var(--work);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
+  cursor: pointer;
 }
 
+.fmt:hover {
+  text-decoration-thickness: 2px;
+}
+
+/* A plain button, for the few real ones */
 .dl {
+  display: inline-block;
+  padding: 0.55rem 1.1rem;
+  background: var(--bg);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
   font-family: var(--sans);
   font-size: 0.9375rem;
-  font-weight: 500;
+  font-weight: 600;
   color: var(--ink);
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 0.65rem 1.25rem;
+  text-decoration: none;
   cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, color 0.2s;
 }
 
 .dl:hover {
-  border-color: var(--ink);
+  background: var(--tint);
 }
 
 .dl-primary {
   background: var(--ink);
-  border-color: var(--ink);
   color: var(--bg);
 }
 
@@ -952,125 +727,71 @@ h1 em {
   border-color: var(--work);
 }
 
-/* Other stuff */
+/* Side projects: here and on other/ */
 
-.elsewhere {
-  position: relative;
-  z-index: 1;
-  max-width: 1180px;
-  margin: 0 auto;
-  padding: 7rem var(--gutter) 3rem;
-}
-
-.elsewhere h2 {
-  font-family: var(--serif);
-  font-weight: 400;
-  font-size: clamp(2.25rem, 5.5vw, 4.25rem);
-  line-height: 1;
-  letter-spacing: -0.02em;
-}
-
-.elsewhere h2 em {
-  color: var(--work);
-}
-
-.elsewhere-list {
+.projects {
   list-style: none;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
-  gap: 1rem;
-  margin-top: 2.5rem;
+  margin-top: 1.75rem;
+  border-top: 1px solid var(--ink);
 }
 
-.elsewhere-list:empty {
+.projects:empty {
   display: none;
 }
 
-.elsewhere-item {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  height: 100%;
-  padding: 1.4rem 1.5rem 1.5rem;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 16px;
+.projects li {
+  border-bottom: 1px solid var(--line);
+}
+
+.projects a {
+  display: grid;
+  grid-template-columns: minmax(0, 22rem) minmax(0, 1fr);
+  gap: 0.35rem 2.5rem;
+  padding: 1.1rem 0;
   color: inherit;
   text-decoration: none;
-  transition: border-color 0.2s, transform 0.2s;
 }
 
-.elsewhere-item:hover {
-  border-color: var(--work);
-  transform: translateY(-2px);
-}
-
-.elsewhere-title {
-  font-family: var(--serif);
-  font-size: 1.6rem;
-  line-height: 1.1;
-  padding-right: 1.5rem;
-}
-
-.elsewhere-desc {
-  font-size: 0.9rem;
-  color: var(--ink-2);
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-.elsewhere-arrow {
-  position: absolute;
-  top: 1.3rem;
-  right: 1.4rem;
-  color: var(--muted);
-  transition: color 0.2s;
-}
-
-.elsewhere-item:hover .elsewhere-arrow {
+.projects .t {
+  font-size: 1.1875rem;
+  font-weight: 700;
+  line-height: 1.3;
   color: var(--work);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.16em;
 }
 
-.elsewhere-all {
-  display: inline-block;
-  margin-top: 1.75rem;
-  font-family: var(--mono);
-  font-size: 0.8125rem;
-  color: var(--ink);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 2px;
+.projects a:hover .t {
+  text-decoration-thickness: 2px;
 }
 
-.elsewhere-all:hover {
-  border-color: var(--work);
+.projects .d {
+  max-width: 44rem;
+  color: var(--ink-2);
 }
 
 .foot {
   display: flex;
-  gap: 1.5rem;
-  margin-top: 8rem;
-  padding-top: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  margin-top: 6rem;
+  padding: 1.25rem 0 2.5rem;
   border-top: 1px solid var(--line);
+  font-family: var(--sans);
   font-size: 0.875rem;
 }
 
 .foot a {
-  color: var(--muted);
-  text-decoration: none;
+  color: var(--ink-2);
 }
 
 .foot a:hover {
   color: var(--ink);
 }
 
-/* Small screens */
-
 /* Hover flyout photos, desktop only: the photo swings out to the right of
-   the card, over the family lane. */
+   the entry, over the family lane, like a print pulled from a shoebox. */
 
 .flyout {
   display: none;
@@ -1084,19 +805,19 @@ h1 em {
   .flyout {
     display: block;
     position: absolute;
-    top: 0;
-    left: calc(100% + 28px);
+    top: -8px;
+    left: calc(100% + 40px);
     width: 280px;
     margin: 0;
-    padding: 10px 10px 0;
-    background: var(--ink);
-    border-radius: 6px;
-    box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.85);
+    padding: 9px 9px 0;
+    background: #fff;
+    border: 1px solid var(--line);
+    box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.45);
     pointer-events: none;
     opacity: 0;
-    transform: translateX(-24px) rotate(-1deg) scale(0.92);
+    transform: translateX(-16px) rotate(-1deg) scale(0.96);
     transform-origin: 0 20%;
-    transition: opacity 0.3s, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: opacity 0.25s, transform 0.4s ease;
     z-index: 20;
   }
 
@@ -1105,19 +826,17 @@ h1 em {
     width: 100%;
     max-height: 340px;
     object-fit: cover;
-    border-radius: 2px;
   }
 
   .flyout figcaption {
-    padding: 0.55rem 0.15rem 0.65rem;
-    font-family: var(--serif);
+    padding: 0.5rem 0.15rem 0.6rem;
     font-style: italic;
-    font-size: 1.05rem;
-    line-height: 1.2;
-    color: var(--bg);
+    font-size: 1rem;
+    line-height: 1.25;
+    color: var(--ink-2);
   }
 
-  /* The card is sticky (its own stacking context), so lift it above the
+  /* The entry is sticky (its own stacking context), so lift it above the
      family lane while its photo is out */
   .era-card.has-flyout:hover,
   .era-card:has(.era-side.has-flyout:hover) {
@@ -1127,48 +846,42 @@ h1 em {
   .era-card.has-flyout:hover > .flyout,
   .era-side.has-flyout:hover > .flyout {
     opacity: 1;
-    transform: rotate(2deg);
+    transform: rotate(1.5deg);
   }
 
   /* Hovering a side trip that has its own photo shows that one instead */
   .era-card.has-flyout:has(.era-side.has-flyout:hover) > .flyout {
     opacity: 0;
-    transform: translateX(-24px) rotate(-1deg) scale(0.92);
-  }
-
-  /* Side trips sit inside the card; push their photo past the card's edge */
-  .era-side > .flyout {
-    left: calc(100% + 1.75rem + 1px + 28px);
+    transform: translateX(-16px) rotate(-1deg) scale(0.96);
   }
 }
+
+/* Small screens */
 
 @media (max-width: 768px) {
   :root {
     --gutter: 16px;
-    --topbar: 56px;
+    --stick: 16px;
   }
 
-  .nav-link:not(.nav-icon) {
-    display: none;
+  body {
+    font-size: 16px;
+  }
+
+  .topbar {
+    padding-top: 16px;
+  }
+
+  .topbar-nav {
+    gap: 1.1rem;
   }
 
   .hero {
-    padding-bottom: 32px;
+    padding: 2.5rem var(--gutter) 2.75rem;
   }
 
-  .stats {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin-top: 2.5rem;
-  }
-
-  .stat:nth-child(3) {
-    padding-left: 0;
-    border-left: none;
-  }
-
-  .stat:nth-child(n + 3) {
-    border-top: 1px solid var(--line);
-    margin-top: 1.25rem;
+  .lede {
+    margin-top: 1.1rem;
   }
 
   .lane-heads,
@@ -1186,19 +899,21 @@ h1 em {
 
   .ruler::before,
   .ruler-fill {
-    right: 10px;
+    right: 8px;
   }
 
   .tick {
-    font-size: 0.6875rem;
+    font-size: 0.625rem;
   }
 
   .tick::after {
-    right: 6px;
+    right: 5px;
+    width: 6px;
   }
 
   .tick.is-active::after {
-    right: 4px;
+    right: 3px;
+    width: 10px;
   }
 
   .tick:not(.tick-major):not(.is-active) .tick-label {
@@ -1206,12 +921,18 @@ h1 em {
   }
 
   .era {
-    padding-left: 18px;
+    padding-left: 20px;
+  }
+
+  .era-bar {
+    width: 6px;
+  }
+
+  .era-notch {
+    width: 12px;
   }
 
   .era-card {
-    padding: 1.1rem 1.1rem 1.2rem;
-    border-radius: 12px;
     margin-bottom: 20px;
   }
 
@@ -1224,7 +945,7 @@ h1 em {
   }
 
   .era-name {
-    font-size: 1.85rem;
+    font-size: 1.5rem;
   }
 
   .step-head {
@@ -1240,30 +961,21 @@ h1 em {
     display: inline;
   }
 
-  .era-side .era-dur::before {
-    content: none;
-  }
-
   .era-side .era-meta {
     flex-direction: column;
     align-items: flex-start;
-    gap: 0.15rem;
-  }
-
-  .era-side {
-    padding: 0.9rem 0.95rem 1rem;
+    gap: 0.1rem;
   }
 
   .era-branch {
-    left: 10px;
+    left: 11px;
     width: 3px;
   }
 
   .era-branch::before,
   .era-branch::after {
-    width: 10px;
+    width: 8px;
     height: 10px;
-    border-width: 3px;
   }
 
   /* Labels run down the branch so they fit the narrow lane */
@@ -1277,10 +989,7 @@ h1 em {
     margin: -15px 0 0 -15px;
     border-width: 2px;
     box-shadow: 0 0 0 3px var(--bg);
-  }
-
-  /* Grow toward the card so it stays on screen */
-  .branch-photo {
+    /* Grow toward the entry so it stays on screen */
     transform-origin: 100% 0;
   }
 
@@ -1301,11 +1010,10 @@ h1 em {
     align-items: baseline;
     gap: 0.5rem;
     writing-mode: vertical-rl;
-    transform: translateY(-8px);
   }
 
   .branch-name {
-    font-size: 1.15rem;
+    font-size: 1.125rem;
   }
 
   .branch-date {
@@ -1317,24 +1025,22 @@ h1 em {
     display: none;
   }
 
-  .year-counter {
-    font-size: 30vw;
-  }
-
-  .today {
-    padding-top: 7rem;
-  }
-
+  .resume,
   .elsewhere {
-    padding-top: 5rem;
+    padding-top: 4.5rem;
   }
 
-  .elsewhere-list {
+  .resume p,
+  .elsewhere > p {
+    font-size: 1.0625rem;
+  }
+
+  .projects a {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .foot {
-    margin-top: 5rem;
+    margin-top: 4.5rem;
   }
 }
 
@@ -1349,17 +1055,10 @@ h1 em {
     animation: none !important;
     transition: none !important;
   }
-
-  .era-card,
-  .branch-label {
-    opacity: 1;
-    transform: none;
-  }
 }
 
 @media print {
-  .topbar,
-  .year-counter {
+  .topbar {
     display: none;
   }
 }
