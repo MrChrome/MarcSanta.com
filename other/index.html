@@ -9,11 +9,11 @@
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Doto:wght,ROND@600..900,0..100&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <style>
   .other { max-width: 1180px; margin: 0 auto; padding: calc(var(--topbar) + 6rem) var(--gutter) 3rem; }
-  .other h1 { font-size: clamp(4rem, 12vw, 9.5rem); margin: 1.25rem 0 3.5rem -0.04em; }
+  .other h1 { font-family: var(--display); font-weight: 500; font-size: clamp(3rem, 8vw, 6.5rem); letter-spacing: -0.02em; margin: 1.25rem 0 3.5rem; }
   .other ul { list-style: none; counter-reset: item; border-top: 1px solid var(--line); }
   .other li { counter-increment: item; border-bottom: 1px solid var(--line); }
   .other li a { position: relative; display: grid; grid-template-columns: 4.5rem minmax(0, 1fr) 2.5rem; align-items: baseline; padding: 2rem 0; color: inherit; text-decoration: none; }
@@ -24,7 +24,7 @@
   .other li a:hover::after { color: var(--work); }
   .other li a:hover::after { transform: translateX(4px); }
   .other li a[href^="http"]:hover::after { transform: translate(3px, -3px); }
-  .other .t { font-family: var(--serif); font-size: clamp(1.9rem, 3.6vw, 2.75rem); line-height: 1.05; transition: color 0.2s; }
+  .other .t { font-family: var(--display); font-weight: 500; font-size: clamp(1.6rem, 3vw, 2.25rem); line-height: 1.05; transition: color 0.2s; }
   .other li a:hover .t { color: var(--work); }
   .other .d { grid-column: 2; max-width: 62ch; margin-top: 0.75rem; color: var(--ink-2); }
   .other .foot { margin-top: 6rem; }
@@ -74,6 +74,12 @@
       <a href="https://wujustyle.com">
         <div class="t">Master Yi: The Wuju Bladesman</div>
         <div class="d">A League of Legends–themed arcade game at wujustyle.com. Play as Master Yi against waves of Teemos, using Alpha Strike, Meditate and Highlander, dodging blinding darts and mushroom traps, with a boss every fourth wave and a global high-score board. Works on desktop and phones.</div>
+      </a>
+    </li>
+    <li>
+      <a href="../ishkur/">
+        <div class="t">Ishkur's Guide to Electronic Music</div>
+        <div class="d">A Flash-free remake of the 2005 v2.5 guide: a map of electronic music's scenes and genres by decade, with Ishkur's write-ups and all 1,178 original track clips. Click a genre to read and listen, or hit Radio to shuffle the whole thing. Unofficial fan preservation.</div>
       </a>
     </li>
   </ul>
